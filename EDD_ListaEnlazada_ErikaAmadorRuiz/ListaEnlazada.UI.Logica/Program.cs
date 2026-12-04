@@ -115,9 +115,16 @@ namespace ListaEnlazada.UI.Logica
                             Console.WriteLine(posiciones.Count > 0 ? $"Encontrado en las posiciones: {string.Join(",", posiciones)}" : "Valor no encontrado.");
                             break;
                         case "12":
+                            lista.OrdenamientoBurbuja();
+                            Console.WriteLine("Lista ordenada con metodo Burbuja.");
+                            break;
                         case "13":
+                            lista.OrdenamientoSeleccion();
+                            Console.WriteLine("Lista ordenada con metodo Selecion");
+                            break;
                         case "14":
-                            Console.WriteLine("Opcion pendiente para los siguientes commits.");
+                            lista.OrdenamientoInsercion();
+                            Console.WriteLine("Lista ordenada con metodo Insercion.");
                             break;
                         case "15":
                             Console.WriteLine("Saliendo del programa......");
