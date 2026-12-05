@@ -241,28 +241,28 @@ namespace ListaEnlazada.Logica
         }
 
         //metodo para obtener una lista con los numeros pares de la Lista Enlazada
-        public List<int> ObtenerPares()
+        public MiListaEnlazada ObtenerPares()
         {
-            var resultado = new List<int>();
+            var resultado = new MiListaEnlazada();
             var actual = _inicio;
             while (actual != null)
             {
                 if (EsPar(actual.Dato))
-                    resultado.Add(actual.Dato);
+                    resultado.Agregar(actual.Dato);
                 actual = actual.Siguiente;
             }
             return resultado;
         }
 
         //metodo para obtener una lista con los numero primos de la lista enlazada
-        public List<int> ObtenerPrimos()
+        public MiListaEnlazada ObtenerPrimos()
         {
-            var resultado = new List<int>();
+            var resultado = new MiListaEnlazada();
             var actual = _inicio;
             while (actual != null)
             {
                 if (EsPrimo(actual.Dato))
-                    resultado.Add(actual.Dato);
+                    resultado.Agregar(actual.Dato);
                 actual = actual.Siguiente;
             }
             return resultado;
@@ -287,8 +287,9 @@ namespace ListaEnlazada.Logica
         }
 
         // metodo de busqueda mejorada
-        public int BusquedaMejorada(int valor)
+        public int BusquedaMejorada(int valor, out int comparaciones)
         {
+            comparaciones = 0;
             if (EstaVacia)
             {
                 return -1;
@@ -298,6 +299,7 @@ namespace ListaEnlazada.Logica
 
             while (actual != null)
             {
+                comparaciones = 0;
                 if (actual.Dato == valor)
                 {
                     return posicion;
@@ -309,9 +311,9 @@ namespace ListaEnlazada.Logica
         }
 
         // metodo para buscar todas las posiciones 
-        public List<int> BuscarTodos(int valor)
+        public MiListaEnlazada BuscarTodos(int valor)
         {
-            List<int> posiciones = new List<int>();
+            MiListaEnlazada posiciones = new MiListaEnlazada();
             Nodo actual = _inicio;
             int indice = 0;
 
@@ -319,7 +321,7 @@ namespace ListaEnlazada.Logica
             {
                 if (actual.Dato == valor)
                 {
-                    posiciones.Add(indice);
+                    posiciones.Agregar(indice);
                 }
                 actual = actual.Siguiente;
                 indice++;
